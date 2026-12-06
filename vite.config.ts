@@ -17,6 +17,7 @@ export default defineConfig(({ command }) => ({
                 {
                     from: "assets/fonts",
                     to: "fonts",
+                    hash: false,
                 },
                 {
                     from: "assets/img",
