@@ -3,7 +3,7 @@
 {% block title %}{{ 'sheet.title'|trans }}{% endblock %}
 {% set meta_description = 'sheet.description'|trans %}
 
-{% block styles %}{{ encore_entry_link_tags('css/sheet') }}{% endblock %}
+{% block styles %}{{ reprise_entry_link_tags('sheet_css') }}{% endblock %}
 
 {% set body_class = 'body-sheet' %}
 
@@ -145,5 +145,5 @@ var I18N = {
 };
 </script>
 <script src="/build/data/{{ app.request.locale }}.js"></script>
-{{ encore_entry_script_tags('js/sheet') }}
+{{ reprise_entry_script_tags('sheet') }}
 {% endblock %}

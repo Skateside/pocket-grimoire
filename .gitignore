@@ -19,12 +19,12 @@ tools/source-map-resolve
 /vendor/
 ###< symfony/framework-bundle ###
 
-###> symfony/webpack-encore-bundle ###
+###> symfony/reprise ###
 /node_modules/
 /public/build/
 npm-debug.log
 yarn-error.log
-###< symfony/webpack-encore-bundle ###
+###< symfony/reprise ###
 
 ###> phpstan/phpstan ###
 phpstan.neon
