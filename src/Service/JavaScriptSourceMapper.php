@@ -51,7 +51,7 @@ class JavaScriptSourceMapper
         }
 
         $mapFile = $this->storage->getFilename(
-            Storage::LOCATION_PUBLIC_JS,
+            Storage::LOCATION_PUBLIC,
             "{$asset}.map",
         );
 

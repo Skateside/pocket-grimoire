@@ -31,10 +31,11 @@ export default defineConfig(({ command }) => ({
         }),
     ],
     build: {
+        sourcemap: "hidden",
         rollupOptions: {
             output: {
-                assetFileNames(assetInfo) {
-                    const name = assetInfo.names?.[0] ?? "";
+                assetFileNames({ names }) {
+                    const name = names[0] ?? "";
                     const filename = "[name]-[hash][extname]";
 
                     if ((/\.(woff2?|ttf|otf|eot)$/i).test(name)) {

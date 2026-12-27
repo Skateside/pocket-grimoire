@@ -11,11 +11,11 @@ function getPathname() {
     try {
         const url = new URL(window.location.href);
 
-        return url.pathname ?? '';
+        return url.pathname ?? "";
     } catch (ignore) {
     }
 
-    return '';
+    return "";
 }
 
 window.addEventListener("error", (event) => {
@@ -42,7 +42,7 @@ for (const method of ["log", "warn", "error", "info"]) {
 
     console[method] = (...args) => {
         sendLog(method, {
-            message: JSON.stringify(args, (key, value) => {
+            message: JSON.stringify(args, (ignore, value) => {
                 if (value instanceof NodeList) {
                     return Array.from(value);
                 }
