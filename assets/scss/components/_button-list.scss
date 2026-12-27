@@ -1,3 +1,6 @@
+@use "../objects/slot";
+@use "../objects/no-list";
+
 .button-list {
     @extend %slot;
     @extend %no-list;
@@ -7,10 +10,6 @@
     @media (min-width: 650px) {
         --columns: 3;
     }
-
-    // @media (min-width: 1024px) {
-    //     --columns: 4;
-    // }
 }
 
 .button-list--reminder {

@@ -15,11 +15,6 @@ export default defineConfig(({ command }) => ({
             outputPath: "public/build", 
             copy: [
                 {
-                    from: "assets/fonts",
-                    to: "fonts",
-                    hash: false,
-                },
-                {
                     from: "assets/img",
                     to: "img",
                     hash: false,
@@ -35,4 +30,20 @@ export default defineConfig(({ command }) => ({
             },
         }),
     ],
+    build: {
+        rollupOptions: {
+            output: {
+                assetFileNames(assetInfo) {
+                    const name = assetInfo.names?.[0] ?? "";
+                    const filename = "[name]-[hash][extname]";
+
+                    if ((/\.(woff2?|ttf|otf|eot)$/i).test(name)) {
+                        return `fonts/${filename}`;
+                    }
+
+                    return `assets/${filename}`;
+                },
+            },
+        },
+    },
 }));

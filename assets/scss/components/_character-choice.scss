@@ -1,3 +1,5 @@
+@use "../objects/no-btn";
+
 .character-choice {
     @extend %no-btn;
     display: block;

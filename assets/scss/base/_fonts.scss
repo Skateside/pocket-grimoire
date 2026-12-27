@@ -1,8 +1,8 @@
 @font-face {
     font-family: "Goudy Mediaeval";
     src:
-        url("../../fonts/Goudy-Mediaeval-Regular.woff2") format("woff2"),
-        url("../../fonts/Goudy-Mediaeval-Regular.woff") format("woff");
+        url("/assets/fonts/Goudy-Mediaeval-Regular.woff2") format("woff2"),
+        url("/assets/fonts/Goudy-Mediaeval-Regular.woff") format("woff");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -11,8 +11,8 @@
 @font-face {
     font-family: "Vinque";
     src:
-        url("../../fonts/Vinque.woff2") format("woff2"),
-        url("../../fonts/Vinque.woff") format("woff");
+        url("/assets/fonts/Vinque.woff2") format("woff2"),
+        url("/assets/fonts/Vinque.woff") format("woff");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -21,7 +21,7 @@
 @font-face {
     font-family: "Noto Serif Simplified Chinese";
     src:
-        url("../../fonts/NotoSerifSC-Regular.woff") format("woff");
+        url("/assets/fonts/NotoSerifSC-Regular.woff") format("woff");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -30,7 +30,7 @@
 @font-face {
     font-family: "Noto Serif Traditional Chinese";
     src:
-        url("../../fonts/NotoSerifTC-Regular.woff") format("woff");
+        url("/assets/fonts/NotoSerifTC-Regular.woff") format("woff");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -39,8 +39,8 @@
 @font-face {
     font-family: "Noto Serif Japanese";
     src:
-        url("../../fonts/NotoSerifJP-Regular.woff2") format("woff2"),
-        url("../../fonts/NotoSerifJP-Regular.woff") format("woff");
+        url("/assets/fonts/NotoSerifJP-Regular.woff2") format("woff2"),
+        url("/assets/fonts/NotoSerifJP-Regular.woff") format("woff");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -49,8 +49,8 @@
 @font-face {
     font-family: "Sarabun Thai";
     src:
-        url("../../fonts/SarabunThai-Regular.woff2") format("woff2"),
-        url("../../fonts/SarabunThai-Regular.woff") format("woff");
+        url("/assets/fonts/SarabunThai-Regular.woff2") format("woff2"),
+        url("/assets/fonts/SarabunThai-Regular.woff") format("woff");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -59,8 +59,8 @@
 @font-face {
     font-family: "Noto Serif Thai";
     src:
-        url("../../fonts/NotoSerifThai-Regular.woff2") format("woff2"),
-        url("../../fonts/NotoSerifThai-Regular.woff") format("woff");
+        url("/assets/fonts/NotoSerifThai-Regular.woff2") format("woff2"),
+        url("/assets/fonts/NotoSerifThai-Regular.woff") format("woff");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -69,8 +69,8 @@
 @font-face {
     font-family: "Noto Serif Korean";
     src:
-        url("../../fonts/NotoSerifKR-VariableFont_wght.woff2") format("woff2"),
-        url("../../fonts/NotoSerifKR-VariableFont_wght.woff") format("woff");
+        url("/assets/fonts/NotoSerifKR-VariableFont_wght.woff2") format("woff2"),
+        url("/assets/fonts/NotoSerifKR-VariableFont_wght.woff") format("woff");
     font-weight: normal;
     font-style: normal;
     font-display: swap;

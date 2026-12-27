@@ -1,25 +1,25 @@
 @charset "UTF-8";
 
-@import "./base/fonts";
-@import "./base/root";
-@import "./base/elements";
+@use "./base/fonts";
+@use "./base/root";
+@use "./base/elements";
+
+@use "./objects/no-btn";
+@use "./objects/sr-only";
+
+@use "./components/body";
+@use "./components/title";
+@use "./components/edition";
+@use "./components/button";
+@use "./components/dialog";
+@use "./components/qr";
+@use "./components/locale-form";
+@use "./components/breakdown";
+@use "./components/community";
 
 a {
-    color: #337ab7;
+  color: #337ab7;
 }
-
-@import "./objects/no-btn";
-@import "./objects/sr-only";
-
-@import "./components/body";
-@import "./components/title";
-@import "./components/edition";
-@import "./components/button";
-@import "./components/dialog";
-@import "./components/qr";
-@import "./components/locale-form";
-@import "./components/breakdown";
-@import "./components/community";
 
 @media print {
 

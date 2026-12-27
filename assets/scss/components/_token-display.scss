@@ -1,3 +1,7 @@
+@use "../objects/no-btn";
+@use "../objects/no-list";
+@use "../objects/slot";
+
 .token-display {
     @extend %no-list;
     @extend %slot;
