@@ -12,6 +12,7 @@ use App\Service\Storage;
  *  community: array{
  *      roles: string,
  *      jinxes: string,
+ *      texts: string,
  *  },
  * }
  */

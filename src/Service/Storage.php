@@ -13,7 +13,7 @@ class Storage
     const LOCATION_PUBLIC_DATA = 'public_data';
     const LOCATION_PUBLIC_JS = 'public_js';
     const LOCATION_TOOLS = 'tools';
-    #const LOCATION_PROJECT_DIR = 'project_dir';
+    const LOCATION_TEST = 'test';
 
     public function __construct(
         protected string $projectDir,
@@ -29,7 +29,7 @@ class Storage
             static::LOCATION_PUBLIC_DATA => '/public/build/data',
             static::LOCATION_PUBLIC_JS => '/public/build/js',
             static::LOCATION_TOOLS => '/tools',
-            #static::LOCATION_PROJECT_DIR => '',
+            static::LOCATION_TEST => '/ideas/messages',
         ];
 
         foreach ($this->locations as $id => $path) {
@@ -178,6 +178,22 @@ class Storage
         int $flags = 0
     ): int|false {
         return $this->write($locationId, $filename, json_encode($data, $jsonFlags), $flags);
+    }
+
+    /**
+     * Helper function for writing YAML to a file.
+     *
+     * @param string $locationId ID of the location to write to.
+     * @param string $filename Name of the file to write.
+     * @param mixed $data TAMP to encode and write.
+     * @return int|false Either the number of bytes written or false on an error.
+     */
+    public function writeYaml(
+        string $locationId,
+        string $filename,
+        mixed $data,
+    ): int|false {
+        return $this->write($locationId, $filename, Yaml::dump($data));
     }
 
     /**

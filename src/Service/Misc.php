@@ -99,4 +99,50 @@ class Misc
 
         return null;
     }
+
+    /**
+     * Substitutes placeholders in the given string with the values in the given
+     * array of replacements. The placeholders will be in the form "{n}" where n
+     * is a key in the $replacements array.
+     *
+     * @param string $source Source string with placeholders.
+     * @param string[] $replacements Replacements for the placeholders.
+     * @return string String with placeholders replaced where possible.
+     */
+    public function supplant(string $source, array $replacements): string {
+        $flipped = array_flip($replacements);
+        $mapped = array_map(fn (string $key) => "{{$key}}", $flipped);
+        $enwrapped = array_flip($mapped);
+
+        return strtr($source, $enwrapped);
+    }
+
+    /**
+     * Sets the key of the given array to the given value. The key can be a
+     * dot-separated nested key such as "foo.bar.baz".
+     *
+     * @param array<string, mixed> $array Array whose key should be set.
+     * @param string $key Key to set.
+     * @param mixed $value Value to set.
+     */
+    public function setArrayValue(
+        array &$array,
+        string $key,
+        mixed $value,
+    ): void {
+        $parts = explode('.', $key);
+        $lastPart = array_pop($parts);
+
+        $reference = &$array;
+
+        foreach ($parts as $part) {
+            if (!array_key_exists($part, $reference)) {
+                $reference[$part] = [];
+            }
+
+            $reference = &$reference[$part];
+        }
+
+        $reference[$lastPart] = $value;
+    }
 }
