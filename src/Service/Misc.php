@@ -130,12 +130,16 @@ class Misc
         string $key,
         mixed $value,
     ): void {
-        $parts = explode('.', $key);
+        $parts = preg_split('/\s*\.\s*/', trim($key));
         $lastPart = array_pop($parts);
 
         $reference = &$array;
 
         foreach ($parts as $part) {
+            if (!$part) {
+                continue;
+            }
+
             if (!array_key_exists($part, $reference)) {
                 $reference[$part] = [];
             }

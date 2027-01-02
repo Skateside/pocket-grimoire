@@ -3,12 +3,12 @@
     id: 'acknowledgements'
 } %}
     {% block body %}
-    <p>{{ 'acknowledgements.acknowledgements.0'|trans|raw }}</p>
-    <p>{{ 'acknowledgements.acknowledgements.1'|trans|raw }}</p>
-    <p>{{ 'acknowledgements.acknowledgements.2'|trans|raw }}</p>
-    <p>{{ 'acknowledgements.acknowledgements.3'|trans|raw }}</p>
-    <p>{{ 'acknowledgements.acknowledgements.4'|trans|raw }}</p>
-    <p>{{ 'acknowledgements.acknowledgements.5'|trans|raw }}</p>
-    <p>{{ 'acknowledgements.acknowledgements.6'|trans|raw }}</p>
+    <p>{{ 'acknowledgements.acknowledgements.0'|trans|markdown_to_html_inline }}</p>
+    <p>{{ 'acknowledgements.acknowledgements.1'|trans|markdown_to_html_inline }}</p>
+    <p>{{ 'acknowledgements.acknowledgements.2'|trans|markdown_to_html_inline }}</p>
+    <p>{{ 'acknowledgements.acknowledgements.3'|trans|markdown_to_html_inline }}</p>
+    <p>{{ 'acknowledgements.acknowledgements.4'|trans|markdown_to_html_inline }}</p>
+    <p>{{ 'acknowledgements.acknowledgements.5'|trans|markdown_to_html_inline }}</p>
+    <p><small id="version">{{ 'acknowledgements.acknowledgements.6'|trans }}</small></p>
     {% endblock %}
 {% endembed %}

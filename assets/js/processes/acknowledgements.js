@@ -1,9 +1,13 @@
 import {
-    VERSION
+    VERSION,
 } from "../constants/version.js";
 import {
-    lookupOne
+    lookupOne,
 } from "../utils/elements.js";
+import {
+    supplant,
+} from "../utils/strings.js";
 
 // Populate the version number.
-lookupOne("#version").textContent = VERSION;
+const element = lookupOne("#version");
+element.textContent = supplant(element.textContent, [VERSION]);

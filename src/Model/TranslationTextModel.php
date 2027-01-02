@@ -18,12 +18,15 @@ class TranslationTextModel
      * @phpstan-type NestedArray array<string, string|NestedArray>
      * @param array<array{string, string}> $parsed Parsed data.
      * @param string $locale Locale code for replacements.
+     * @param NestedArray $array Base array to extend.
      * @return NestedArray Created array.
      */
-    public function createArray(array $parsed, string $locale): array
-    {
+    public function createArray(
+        array $parsed, 
+        string $locale,
+        array $array = [],
+    ): array {
         $replacements = $this->getReplacements($locale);
-        $array = [];
 
         foreach ($parsed as $row) {
             list($key, $value) = $row;

@@ -55,10 +55,13 @@ class LocaliseCommand extends Command
 
         foreach ($locales as $index => $locale) {
             $number = $index + 1;
+            $code = $locale['code'];
 
             if ($output->isVerbose()) {
-                $io->writeln("Fetching <comment>{$locale['code']}</comment> ({$number} of {$count})");
+                $io->writeln("Fetching <comment>{$code}</comment> ({$number} of {$count})");
             }
+
+            // Read the data from the Google Docs.
 
             $response = $this->getData($locale['community']['texts']);
 
@@ -67,17 +70,30 @@ class LocaliseCommand extends Command
                 continue;
             }
 
-            $array = $this->textModel->createArray($response['data'], $locale['code']);
-            $filename = "messages.{$locale['code']}.yaml";
-            $response = $this->storage->writeYaml(Storage::LOCATION_TEST, $filename, $array);
+            // Get the existing translation as a base if possible.
+
+            $messages = "messages.{$code}.yaml";
+            $messagesArray = [];
+
+            if ($this->storage->exists(Storage::LOCATION_TRANSLATIONS, $messages)) {
+                $messagesArray = $this->storage->readYaml(Storage::LOCATION_TRANSLATIONS, $messages);
+            } else {
+                $io->warning("File {$messages} does not exist");
+            }
+
+            // Extend the base with the retrieved translation, writing the result.
+
+            $dynamic = "dynamic.{$code}.yaml";
+            $array = $this->textModel->createArray($response['data'], $code, $messagesArray);
+            $response = $this->storage->writeYaml(Storage::LOCATION_TRANSLATIONS, $dynamic, $array);
 
             if ($response === false) {
-                $io->error("Failed to write {$filename}");
+                $io->error("Failed to write {$dynamic}");
                 continue;
             }
 
             if ($output->isVerbose()) {
-                $io->writeln("File written as <comment>{$filename}</comment>");
+                $io->writeln("File written as <comment>{$dynamic}</comment>");
             }
         }
 

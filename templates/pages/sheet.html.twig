@@ -110,7 +110,7 @@
         </button>
     </form>
     {% include 'partials/community.html.twig' %}
-    <p><small>{{ 'sheet.credit'|trans|raw }}</small></p>
+    <p><small>{{ 'sheet.credit'|trans|markdown_to_html_inline }}</small></p>
 </footer>
 
 {% embed 'includes/dialog.html.twig' with {
@@ -144,6 +144,6 @@ var I18N = {
     jinxes: "{{ 'jinxes.title'|trans|e('js') }}",
 };
 </script>
-<script src="/build/data/{{ app.request.locale }}.js"></script>
+<script src="{{ asset('build/data/' ~ app.request.locale ~ '.js') }}"></script>
 {{ reprise_entry_script_tags('sheet') }}
 {% endblock %}

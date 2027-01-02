@@ -13,7 +13,7 @@ class Storage
     const LOCATION_PUBLIC_DATA = 'public_data';
     const LOCATION_PUBLIC_JS = 'public_js';
     const LOCATION_TOOLS = 'tools';
-    const LOCATION_TEST = 'test';
+    const LOCATION_TRANSLATIONS = 'translations';
 
     public function __construct(
         protected string $projectDir,
@@ -29,7 +29,7 @@ class Storage
             static::LOCATION_PUBLIC_DATA => '/public/build/data',
             static::LOCATION_PUBLIC_JS => '/public/build/js',
             static::LOCATION_TOOLS => '/tools',
-            static::LOCATION_TEST => '/ideas/messages',
+            static::LOCATION_TRANSLATIONS => '/translations',
         ];
 
         foreach ($this->locations as $id => $path) {
